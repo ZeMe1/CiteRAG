@@ -12,7 +12,7 @@ GRADED_PATH = RESULTS_DIR / "graded_predictions.csv"
 
 TOP_K = 3
 EMBED_MODEL = "all-MiniLM-L6-v2"
-LLM_MODEL = "gemini-3.5-flash-lite"
+LLM_MODEL = "gemini-3.1-flash-lite"
 
 
 def get_api_key() -> str:

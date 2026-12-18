@@ -54,7 +54,7 @@ def call_llm(prompt: str) -> str:
         except Exception as err:
             if attempt == 3 or ("429" not in str(err) and "503" not in str(err)):
                 raise
-            time.sleep(5 * (attempt + 1))
+            time.sleep(20 * (attempt + 1))
     return "Not found"
 
 
