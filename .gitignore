@@ -18,6 +18,7 @@ build/
 # Secrets & environment variables (NEVER commit API keys)
 .env
 .env.*
+!.env.example
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
