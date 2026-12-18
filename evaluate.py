@@ -79,6 +79,16 @@ def print_results_table() -> None:
         },
     ])
     print(summary.to_string(index=False))
+    errors = df[df["emb_correct"] == 0]
+    err_table = (
+        errors["emb_error_group"]
+        .value_counts()
+        .rename_axis("Error Group (Embeddings + LLM)")
+        .reset_index(name="Count")
+    )
+    err_table["Share"] = (err_table["Count"] / len(errors) * 100).map(lambda x: f"{x:.1f}%")
+    print(f"\nError Analysis Summary ({len(errors)} total errors):")
+    print(err_table.to_string(index=False))
 
 
 if __name__ == "__main__":
